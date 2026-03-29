@@ -9,14 +9,15 @@ const app = express();
 const server = http.createServer(app);
 const wss = new WebSocket.Server({ server });
 
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 const DATA_DIR = path.join(__dirname, 'data');
 const CATEGORY_ORDER = [
   'DATA SCIENCE',
   'BIG DATA',
   'DATA ENGINEERING',
   'BI & ANALYTICS',
-  'AI & ML'
+  'AI & ML',
+  'DEVELOPMENT'
 ];
 
 const ROADMAP_META = {
@@ -30,6 +31,30 @@ const ROADMAP_META = {
       { title: 'Data Analyst', summary: 'Build dashboards, KPI layers, retention analyses, and ad hoc business reporting.' },
       { title: 'Analytics Engineer', summary: 'Model trusted warehouse datasets and productionize reusable SQL transformations.' },
       { title: 'Product Analyst', summary: 'Measure experiments, funnels, and product usage at scale.' }
+    ]
+  },
+  git: {
+    category: 'DEVELOPMENT',
+    overview: 'Git is the foundation for version control, safe experimentation, code history, and collaborative software delivery across teams of any size.',
+    prerequisites: ['Basic file and folder usage', 'Comfort editing text files', 'Interest in collaboration and change tracking'],
+    toolbox: ['git CLI', 'Branches', 'Commits', 'Remotes'],
+    focusAreas: ['Version control', 'Branching', 'History management', 'Team workflows'],
+    jobRoles: [
+      { title: 'Software Developer', summary: 'Use Git daily for feature work, reviews, collaboration, and clean code history.' },
+      { title: 'Data Engineer', summary: 'Version pipelines, SQL models, notebooks, and infrastructure code safely across environments.' },
+      { title: 'DevOps Engineer', summary: 'Manage infrastructure-as-code, release workflows, and collaborative operational changes.' }
+    ]
+  },
+  github: {
+    category: 'DEVELOPMENT',
+    overview: 'GitHub extends Git with repository hosting, pull requests, project management, automation, and the review workflows modern teams depend on.',
+    prerequisites: ['Basic Git familiarity helps', 'Interest in collaboration workflows', 'Willingness to work with branches and pull requests'],
+    toolbox: ['Repositories', 'Pull Requests', 'Issues', 'GitHub Actions'],
+    focusAreas: ['Code collaboration', 'Review workflows', 'Project tracking', 'Automation'],
+    jobRoles: [
+      { title: 'Software Engineer', summary: 'Collaborate through pull requests, reviews, issues, releases, and repository-based delivery workflows.' },
+      { title: 'Open Source Contributor', summary: 'Navigate forks, issues, contribution flows, and maintainer-friendly collaboration practices.' },
+      { title: 'Engineering Manager or Tech Lead', summary: 'Use GitHub workflows, protections, and project tools to guide team execution and code quality.' }
     ]
   },
   python: {
@@ -114,6 +139,18 @@ const ROADMAP_META = {
       { title: 'Data Engineer', summary: 'Coordinate batch pipelines, warehouse loads, and upstream dependency management.' },
       { title: 'Analytics Engineer', summary: 'Schedule transformations, tests, and freshness workflows.' },
       { title: 'Data Platform Engineer', summary: 'Operate orchestrators with observability, governance, and reliability controls.' }
+    ]
+  },
+  n8n: {
+    category: 'DATA ENGINEERING',
+    overview: 'n8n is a flexible workflow automation platform for integrating apps, APIs, notifications, and lightweight data movement with visual workflows.',
+    prerequisites: ['Basic API awareness', 'Comfort with JSON-style data', 'Interest in automation and integrations'],
+    toolbox: ['n8n workflows', 'Webhooks', 'HTTP Request node', 'Docker deployment'],
+    focusAreas: ['Workflow automation', 'App integrations', 'Data transformation', 'Operational automation'],
+    jobRoles: [
+      { title: 'Automation Engineer', summary: 'Build internal automations, approval flows, and cross-system integrations for business and ops teams.' },
+      { title: 'Data Engineer', summary: 'Use n8n for lightweight ETL, webhook ingestion, and operational data workflows.' },
+      { title: 'Solutions Engineer', summary: 'Connect external systems, APIs, and notifications into reliable automation pipelines.' }
     ]
   },
   databricks: {
@@ -259,11 +296,49 @@ const ROADMAP_META = {
       { title: 'Data Engineer', summary: 'Collaborate on transformation layers, orchestration, and dependable modeling workflows.' },
       { title: 'BI Engineer', summary: 'Create trusted semantic-ready datasets for dashboards and reporting tools.' }
     ]
+  },
+  docker: {
+    category: 'DATA ENGINEERING',
+    overview: 'Docker is the default packaging layer for reproducible local environments, service delivery, self-hosted tools, and platform-ready application deployment.',
+    prerequisites: ['CLI basics', 'Basic understanding of apps and processes', 'Interest in reproducible environments'],
+    toolbox: ['Docker Engine', 'Dockerfiles', 'Docker Compose', 'Container registries'],
+    focusAreas: ['Containers', 'Packaging', 'Local environments', 'Deployment workflows'],
+    jobRoles: [
+      { title: 'Platform Engineer', summary: 'Package services, standardize runtime environments, and support production deployment workflows.' },
+      { title: 'Data Engineer', summary: 'Containerize pipelines, databases, orchestration tools, and repeatable development stacks.' },
+      { title: 'DevOps Engineer', summary: 'Build image delivery, deployment automation, and environment consistency across teams.' }
+    ]
+  },
+  'shell-scripting': {
+    category: 'DATA ENGINEERING',
+    overview: 'Shell scripting remains essential for automation, environment setup, operational glue code, scheduling, and quick system-side data tasks.',
+    prerequisites: ['Basic computer literacy', 'Willingness to work in the terminal', 'Interest in automation'],
+    toolbox: ['Bash', 'grep', 'sed', 'awk', 'cron'],
+    focusAreas: ['CLI fluency', 'Automation', 'Text processing', 'Operational scripting'],
+    jobRoles: [
+      { title: 'Data Engineer', summary: 'Use shell scripts to coordinate jobs, transform files, move data, and automate platform tasks.' },
+      { title: 'DevOps Engineer', summary: 'Automate deployments, health checks, maintenance jobs, and system routines from the command line.' },
+      { title: 'Platform Support Engineer', summary: 'Write reliable scripts for diagnostics, environment setup, and operational workflows.' }
+    ]
+  },
+  elk: {
+    category: 'BIG DATA',
+    overview: 'The ELK stack helps teams centralize logs, search operational events, troubleshoot incidents, and build observability workflows across distributed systems.',
+    prerequisites: ['Basic Linux or system awareness', 'Interest in logs and troubleshooting', 'Familiarity with JSON helps'],
+    toolbox: ['Elasticsearch', 'Logstash', 'Kibana', 'Beats or agents'],
+    focusAreas: ['Centralized logging', 'Search', 'Observability', 'Operational analytics'],
+    jobRoles: [
+      { title: 'Observability Engineer', summary: 'Design logging pipelines, dashboards, and incident investigation workflows for production systems.' },
+      { title: 'Platform Engineer', summary: 'Operate search and log infrastructure with retention, scale, and reliability controls.' },
+      { title: 'Security or SOC Analyst', summary: 'Use log pipelines and dashboards to investigate events, anomalies, and operational alerts.' }
+    ]
   }
 };
 
 const ROADMAP_ORDER = [
   'sql',
+  'git',
+  'github',
   'python',
   'statistics',
   'ml',
@@ -271,14 +346,18 @@ const ROADMAP_ORDER = [
   'spark',
   'kafka',
   'airflow',
+  'n8n',
   'databricks',
   'bigquery',
   'snowflake',
+  'docker',
+  'shell-scripting',
   'mongodb',
   'cassandra',
   'graphdb',
   'vectordb',
   'hadoop',
+  'elk',
   'hive',
   'dbt',
   'powerbi',

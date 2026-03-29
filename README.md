@@ -118,3 +118,32 @@ Hit **Save** → changes appear in the browser within ~0.5 seconds.
 | Frontend | Vanilla JS + CSS animations |
 | Fonts    | Clash Display + JetBrains Mono |
 | Canvas   | HTML5 Canvas (particle system) |
+
+---
+
+## Publish to GitHub
+
+Use these commands from the project folder to publish this app to GitHub:
+
+```bash
+cd Roadmaps
+git init
+git branch -M main
+git add .
+git commit -m "Initial commit"
+git remote add origin https://github.com/YOUR_GITHUB_USERNAME/roadmaps_app.git
+git push -u origin main
+```
+
+If the remote already exists and you want to update it:
+
+```bash
+git remote set-url origin https://github.com/YOUR_GITHUB_USERNAME/roadmaps_app.git
+git push -u origin main
+```
+
+For this project, the remote used was:
+
+```bash
+https://github.com/Upeen/roadmaps_app.git
+```
