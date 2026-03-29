@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roadmaps.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --card: #141414;
+      --card-h: #1c1c1c;
+      --border: #222;
+      --border-h: #333;
+      --text: #fff;
+      --text2: #9b9b9b;
+      --text3: #515151;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; }
+    body {
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: -10%;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 18% 22%, rgba(73, 125, 255, 0.15), transparent 26%),
+        radial-gradient(circle at 78% 18%, rgba(80, 255, 190, 0.10), transparent 24%),
+        radial-gradient(circle at 74% 72%, rgba(255, 145, 77, 0.11), transparent 28%);
+      filter: blur(18px);
+      animation: ambientShift 18s ease-in-out infinite alternate;
+    }
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.024;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 180px 180px;
+      z-index: 9999;
+      animation: grainDrift 16s linear infinite;
+    }
+    @keyframes ambientShift {
+      0% { transform: translate3d(-2%, -1%, 0) scale(1); }
+      50% { transform: translate3d(2%, 1.5%, 0) scale(1.04); }
+      100% { transform: translate3d(-1%, 2%, 0) scale(1.02); }
+    }
+    @keyframes grainDrift {
+      0% { transform: translate3d(0, 0, 0); }
+      25% { transform: translate3d(-0.5%, 0.4%, 0); }
+      50% { transform: translate3d(0.4%, -0.4%, 0); }
+      75% { transform: translate3d(0.6%, 0.2%, 0); }
+      100% { transform: translate3d(0, 0, 0); }
+    }
+
+    .page {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 56px 56px 96px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .home-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 32px;
+      align-items: flex-start;
+      margin-bottom: 52px;
+    }
+
+    .title-block { flex: 1; }
+
+    .big-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(92px, 12vw, 168px);
+      line-height: 0.88;
+      letter-spacing: -0.5px;
+    }
+
+    .tagline {
+      max-width: 720px;
+      margin-top: 14px;
+      font-size: 15px;
+      color: var(--text2);
+      line-height: 1.7;
+    }
+
+    .cats {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: flex-end;
+      padding-top: 16px;
+    }
+
+    .cat-btn,
+    .lvl-pill-btn {
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: transparent;
+      color: var(--text2);
+      cursor: pointer;
+      font-family: 'DM Mono', monospace;
+      text-transform: uppercase;
+      transition: 0.2s ease;
+    }
+
+    .cat-btn {
+      padding: 10px 22px;
+      font-size: 11px;
+      letter-spacing: 2.4px;
+    }
+
+    .cat-btn:hover,
+    .lvl-pill-btn:hover {
+      color: var(--text);
+      border-color: var(--border-h);
+    }
+
+    .cat-btn.active,
+    .lvl-pill-btn.active {
+      color: var(--bg);
+      background: var(--text);
+      border-color: var(--text);
+    }
+
+    .rule {
+      height: 1px;
+      background: var(--border);
+      margin-bottom: 48px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .card,
+    .info-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+    }
+
+    .card {
+      min-height: 360px;
+      padding: 30px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 0.22s ease, background 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .card-media {
+      height: 156px;
+      margin: -8px -8px 22px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.07);
+      background: #0f0f0f;
+    }
+
+    .card-media img,
+    .detail-hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      background: radial-gradient(600px circle at var(--mx, 50%) var(--my, 80%), rgba(255,255,255,0.05) 0%, transparent 60%);
+    }
+
+    .card:hover {
+      background: var(--card-h);
+      border-color: var(--border-h);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.28);
+    }
+
+    .card:hover::before { opacity: 1; }
+
+    .card > * {
+      transform: translateZ(0);
+      transition: transform 0.22s ease;
+    }
+    .card:hover .card-media,
+    .card:hover .c-icon { transform: translateZ(26px); }
+    .card:hover .c-body,
+    .card:hover .c-footer { transform: translateZ(18px); }
+
+    .c-icon,
+    .detail-icon {
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .c-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      margin-bottom: 26px;
+    }
+
+    .c-icon svg,
+    .detail-icon svg {
+      width: 30px;
+      height: 30px;
+    }
+
+    .detail-icon {
+      width: 88px;
+      height: 88px;
+      border-radius: 22px;
+    }
+
+    .c-body { flex: 1; }
+
+    .c-kicker,
+    .info-label,
+    .explore-tag,
+    .prog-lbl,
+    .prog-num,
+    .ph-cnt {
+      font-family: 'DM Mono', monospace;
+    }
+
+    .c-kicker {
+      color: var(--text3);
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .c-name {
+      font-size: 34px;
+      line-height: 1;
+      letter-spacing: -1.4px;
+      margin-bottom: 9px;
+    }
+
+    .c-meta {
+      color: var(--text2);
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+
+    .c-desc {
+      color: var(--text3);
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    .c-footer {
+      margin-top: 34px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .explore-tag {
+      color: var(--text3);
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .arr-circle,
+    .ph-toggle {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.25s ease;
+    }
+
+    .arr-circle svg,
+    .ph-toggle svg {
+      width: 13px;
+      height: 13px;
+      stroke: currentColor;
+    }
+
+    .card:hover .arr-circle {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+      transform: rotate(45deg) scale(1.08);
+    }
+
+    #detailView { display: none; opacity: 0; transform: translateY(18px); }
+    #detailView.show {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+      animation: detailIn 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    @keyframes detailIn {
+      from { opacity: 0; transform: translateY(22px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .back-btn {
+      margin-bottom: 44px;
+      display: inline-flex;
+      gap: 10px;
+      align-items: center;
+      border: none;
+      background: none;
+      color: var(--text2);
+      cursor: pointer;
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .back-btn svg {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+    }
+
+    .detail-top {
+      display: flex;
+      gap: 26px;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .d-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 80px;
+      line-height: 0.92;
+      letter-spacing: -2px;
+    }
+
+    .d-sub {
+      margin-top: 10px;
+      color: var(--text2);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .d-overview {
+      max-width: 980px;
+      color: var(--text2);
+      font-size: 15px;
+      line-height: 1.8;
+      margin-bottom: 30px;
+    }
+
+    .detail-hero {
+      height: 260px;
+      border-radius: 28px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin-bottom: 24px;
+      background: var(--card);
+      animation: heroReveal 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+      transform-origin: center top;
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    @keyframes heroReveal {
+      from { opacity: 0; transform: translateY(12px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .detail-hero img {
+      object-fit: contain;
+      background:
+        radial-gradient(circle at 18% 22%, rgba(255,255,255,0.07), transparent 34%),
+        linear-gradient(135deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+      transition: transform 0.22s ease;
+    }
+    .detail-hero:hover {
+      border-color: var(--border-h);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.25);
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 30px;
+    }
+
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .stat-card {
+      padding: 18px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: var(--card);
+      animation: riseIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .stat-card:hover { transform: translateY(-3px); border-color: var(--border-h); }
+
+    .stat-label {
+      color: var(--text3);
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .stat-value {
+      font-size: 26px;
+      letter-spacing: -1px;
+    }
+
+    .info-card {
+      padding: 24px;
+      min-height: 184px;
+      animation: riseIn 0.46s cubic-bezier(0.16, 1, 0.3, 1) both;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .info-card:hover { transform: translateY(-3px); border-color: var(--border-h); }
+    @keyframes riseIn {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .info-label {
+      font-size: 10px;
+      color: var(--text3);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .info-copy {
+      color: var(--text2);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .mini-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .mini-item {
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #101010;
+      color: var(--text2);
+      padding: 8px 11px;
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      line-height: 1.4;
+    }
+
+    .role-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .role-card {
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: #101010;
+      padding: 14px 16px;
+    }
+
+    .role-title {
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+
+    .role-copy {
+      color: var(--text2);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .section-block {
+      margin-bottom: 28px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: 24px;
+      letter-spacing: -0.8px;
+    }
+
+    .section-copy {
+      color: var(--text3);
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .roles-panel {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .role-panel {
+      padding: 22px;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background: var(--card);
+      animation: riseIn 0.48s cubic-bezier(0.16, 1, 0.3, 1) both;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .role-panel:hover { transform: translateY(-4px); border-color: var(--border-h); }
+
+    .role-panel .role-title {
+      font-size: 18px;
+      margin-bottom: 10px;
+      letter-spacing: -0.3px;
+    }
+
+    .role-tag {
+      display: inline-flex;
+      margin-top: 14px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--text3);
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .extra-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .ctrl-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 26px;
+    }
+
+    .lvl-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .lvl-pill-btn {
+      padding: 7px 16px;
+      font-size: 9.5px;
+      letter-spacing: 2px;
+    }
+
+    .srch-wrap { position: relative; }
+
+    .srch-ico {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text3);
+      pointer-events: none;
+      font-size: 14px;
+    }
+
+    .srch-input {
+      width: 220px;
+      padding: 10px 14px 10px 34px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      outline: none;
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      transition: border-color 0.2s ease, width 0.2s ease;
+    }
+
+    .srch-input:focus {
+      border-color: var(--border-h);
+      width: 280px;
+    }
+
+    .srch-input::placeholder { color: var(--text3); }
+
+    .prog-bar-wrap { margin-bottom: 36px; }
+
+    .prog-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .prog-lbl,
+    .prog-num {
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text3);
+    }
+
+    .prog-num { color: var(--text2); }
+
+    .prog-track {
+      height: 1px;
+      background: var(--border);
+    }
+
+    .prog-fill {
+      height: 100%;
+      width: 0;
+      background: var(--text);
+      transition: width 0.5s ease;
+    }
+
+    .phases {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .ph-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: center;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      transition: border-color 0.2s ease;
+    }
+
+    .ph-row:hover { border-color: var(--border-h); }
+
+    .ph-left {
+      display: flex;
+      gap: 22px;
+      align-items: center;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .ph-num {
+      min-width: 58px;
+      color: var(--text3);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 52px;
+      line-height: 1;
+    }
+
+    .phase.open .ph-num,
+    .phase:hover .ph-num { color: var(--text); }
+
+    .ph-info { min-width: 0; }
+
+    .ph-title {
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: -0.2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ph-meta {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin-top: 5px;
+    }
+
+    .ph-cnt {
+      font-size: 10px;
+      color: var(--text3);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .badge {
+      border-radius: 999px;
+      border: 1px solid;
+      padding: 2px 8px;
+      font-family: 'DM Mono', monospace;
+      font-size: 8.5px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .BEGINNER { color: #4ade80; border-color: rgba(74,222,128,0.2); background: rgba(74,222,128,0.06); }
+    .INTERMEDIATE { color: #facc15; border-color: rgba(250,204,21,0.2); background: rgba(250,204,21,0.06); }
+    .ADVANCED { color: #fb923c; border-color: rgba(251,146,60,0.2); background: rgba(251,146,60,0.06); }
+    .EXPERT { color: #f87171; border-color: rgba(248,113,113,0.2); background: rgba(248,113,113,0.06); }
+
+    .phase.open .ph-toggle {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+      transform: rotate(45deg);
+    }
+
+    .topics-wrap {
+      max-height: 0;
+      overflow: hidden;
+      padding-left: 80px;
+      transition: max-height 0.35s ease, padding 0.35s ease;
+    }
+
+    .phase.open .topics-wrap {
+      max-height: 1200px;
+      padding: 18px 0 30px 80px;
+    }
+
+    .topics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+      gap: 6px;
+    }
+
+    .chip {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 13px;
+      color: var(--text2);
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      transition: 0.16s ease;
+    }
+
+    .chip:hover,
+    .chip.match {
+      background: var(--card-h);
+      border-color: var(--border-h);
+      color: var(--text);
+    }
+
+    .back-btn kbd {
+      margin-left: 6px;
+      padding: 2px 6px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 1px;
+      color: var(--text3);
+    }
+
+    .chip-dot {
+      width: 3px;
+      height: 3px;
+      border-radius: 999px;
+      background: var(--text3);
+      flex-shrink: 0;
+    }
+
+    .chip.match .chip-dot { background: var(--text); }
+
+    .no-results {
+      padding: 48px 0;
+      color: var(--text3);
+      text-align: center;
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 1px;
+    }
+
+    @media (max-width: 1100px) {
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 760px) {
+      .page { padding: 32px 20px 80px; }
+      .home-header { flex-direction: column; }
+      .cats { align-items: flex-start; flex-direction: row; flex-wrap: wrap; }
+      .grid { grid-template-columns: 1fr; }
+      .detail-top { align-items: flex-start; }
+      .big-title { font-size: 84px; }
+      .d-title { font-size: 56px; }
+      .stats-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .info-grid { grid-template-columns: 1fr; }
+      .extra-grid { grid-template-columns: 1fr; }
+      .roles-panel { grid-template-columns: 1fr; }
+      .topics-wrap { padding-left: 0; }
+      .phase.open .topics-wrap { padding: 16px 0 24px; }
+      .srch-input, .srch-input:focus { width: 100%; }
+      .srch-wrap { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div id="homeView">
+      <div class="home-header">
+        <div class="title-block">
+          <h1 class="big-title">Roadmaps.</h1>
+          <p class="tagline">A focused catalog of data science, big data, analytics, AI, and modern data-platform tools. Open a roadmap to see the learning path, the core stack, and the job roles it supports.</p>
+        </div>
+        <div class="cats" id="catBtns"></div>
+      </div>
+      <div class="rule"></div>
+      <div class="grid" id="cardGrid">
+        <div style="background:var(--card);border-radius:22px;height:340px;opacity:.4"></div>
+        <div style="background:var(--card);border-radius:22px;height:340px;opacity:.25"></div>
+        <div style="background:var(--card);border-radius:22px;height:340px;opacity:.15"></div>
+      </div>
+    </div>
+
+    <div id="detailView">
+      <button class="back-btn" onclick="goHome()">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M5 12l7-7M5 12l7 7"></path></svg>
+        All Roadmaps
+        <kbd>Esc</kbd>
+      </button>
+
+      <div class="detail-top">
+        <div class="detail-icon" id="dIcon"></div>
+        <div>
+          <div class="d-title" id="dTitle"></div>
+          <div class="d-sub" id="dSub"></div>
+        </div>
+      </div>
+
+      <div class="detail-hero" id="detailHero" onmousemove="tiltHero(event)" onmouseleave="resetHeroTilt()"><img id="dImage" alt=""></div>
+
+      <div class="d-overview" id="dOverview"></div>
+      <div class="stats-strip" id="statsStrip"></div>
+      <div class="info-grid" id="infoGrid"></div>
+      <div class="section-block">
+        <div class="section-head">
+          <div class="section-title">Roadmap Panel</div>
+          <div class="section-copy">Preview, highlights, and learning path summary</div>
+        </div>
+        <div class="extra-grid" id="extraGrid"></div>
+      </div>
+      <div class="section-block">
+        <div class="section-head">
+          <div class="section-title">Job Roles Panel</div>
+          <div class="section-copy">Career paths mapped to this roadmap</div>
+        </div>
+        <div class="roles-panel" id="rolesPanel"></div>
+      </div>
+
+      <div class="ctrl-bar">
+        <div class="lvl-pills" id="lvlPills"></div>
+        <div class="srch-wrap">
+          <span class="srch-ico">&#9906;</span>
+          <input class="srch-input" id="srch" placeholder="Search topics..." oninput="onSearch(this.value)">
+        </div>
+      </div>
+
+      <div class="prog-bar-wrap">
+        <div class="prog-meta">
+          <span class="prog-lbl">Progress</span>
+          <span class="prog-num" id="progNum">0 / 0 explored</span>
+        </div>
+        <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+      </div>
+
+      <div class="phases" id="phasesEl"></div>
+    </div>
+  </div>
+
+  <script>
+    const ICONS = {
+      sql: '<svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg>',
+      python: '<svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C8.13 2 7 3.5 7 5v3h5v1H5.5C3.57 9 2 10.57 2 12.5v3C2 17.43 3.57 19 5.5 19H7v-2.5C7 14.5 8.5 13 10.5 13h3c1.65 0 3-1.35 3-3V5c0-1.65-1.35-3-3-3h-1.5z"></path><path d="M12 22c3.87 0 5-1.5 5-3v-3h-5v-1h6.5c1.93 0 3.5-1.57 3.5-3.5v-3C22 6.57 20.43 5 18.5 5H17v2.5C17 9.5 15.5 11 13.5 11h-3C8.85 11 7.5 12.35 7.5 14v5c0 1.65 1.35 3 3 3H12z"></path></svg>',
+      excel: '<svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M3 9h18M3 15h18M9 3v18"></path></svg>',
+      spark: '<svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4-8 4-8-4 8-4Z"></path><path d="M4 11l8 4 8-4"></path><path d="M4 15l8 4 8-4"></path></svg>',
+      kafka: '<svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="12" r="2"></circle><circle cx="17" cy="6" r="2"></circle><circle cx="17" cy="18" r="2"></circle><path d="M9 11l6-4"></path><path d="M9 13l6 4"></path></svg>',
+      snowflake: '<svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"></path><path d="M5 7h14"></path><path d="M4 12h16"></path><path d="M6 17h12"></path><path d="m7 5 10 14"></path><path d="M17 5 7 19"></path></svg>',
+      mongodb: '<svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s5-3.4 5-10.2C17 6.8 14.8 4 12 2c-2.8 2-5 4.8-5 8.8C7 17.6 12 21 12 21Z"></path><path d="M12 6v12"></path></svg>',
+      default: '<svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4l3 3"></path></svg>'
+    };
+
+    const S = { roadmaps: [], active: null, open: new Set(), search: '', level: 'ALL', cat: 'ALL' };
+
+    const icon = id => ICONS[id] || ICONS.default;
+
+    async function boot() {
+      try {
+        const response = await fetch('/api/roadmaps');
+        const data = await response.json();
+        if (data.success) {
+          S.roadmaps = data.roadmaps;
+          renderHome();
+        }
+      } catch (error) {
+        document.getElementById('cardGrid').innerHTML = '<div class="no-results">Server offline.</div>';
+      }
+    }
+
+    function renderHome() {
+      renderCats();
+      renderGrid();
+    }
+
+    function renderCats() {
+      const cats = ['ALL', ...new Set(S.roadmaps.map(roadmap => roadmap.category).filter(Boolean))];
+      document.getElementById('catBtns').innerHTML = cats.map(cat =>
+        `<button class="cat-btn${cat === S.cat ? ' active' : ''}" onclick="setCat('${cat}')">${cat}</button>`
+      ).join('');
+    }
+
+    function setCat(cat) {
+      S.cat = cat;
+      renderGrid();
+      renderCats();
+    }
+
+    function renderGrid() {
+      const roadmaps = S.roadmaps.filter(roadmap => S.cat === 'ALL' || roadmap.category === S.cat);
+      if (!roadmaps.length) {
+        document.getElementById('cardGrid').innerHTML = '<div class="no-results">No roadmaps in this category.</div>';
+        return;
+      }
+
+      document.getElementById('cardGrid').innerHTML = roadmaps.map((roadmap, index) => `
+        <div class="card" onclick="openDetail('${roadmap.id}')" style="animation-delay:${0.07 + index * 0.08}s"
+             onmousemove="cardGlow(event,this)" onmouseleave="clearGlow(this)">
+          <div class="card-media"><img src="${roadmap.image}" alt="${roadmap.label} roadmap visual"></div>
+          <div class="c-icon">${icon(roadmap.id)}</div>
+          <div class="c-body">
+            <div class="c-kicker">${roadmap.category}</div>
+            <div class="c-name">${roadmap.label}</div>
+            <div class="c-meta">${roadmap.subtitle} · ${roadmap.phases.length} modules · ${roadmap.totalTopics} topics</div>
+            <div class="c-desc">${roadmap.description}</div>
+          </div>
+          <div class="c-footer">
+            <span class="explore-tag">Career + Tooling View</span>
+            <div class="arr-circle">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14M12 5l7 7-7 7"></path>
+              </svg>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function cardGlow(event, element) {
+      const rect = element.getBoundingClientRect();
+      const px = (event.clientX - rect.left) / rect.width;
+      const py = (event.clientY - rect.top) / rect.height;
+      const rotY = (px - 0.5) * 10;
+      const rotX = (0.5 - py) * 10;
+      element.style.setProperty('--mx', (px * 100) + '%');
+      element.style.setProperty('--my', (py * 100) + '%');
+      element.style.transform = `perspective(1100px) rotateX(${rotX}deg) rotateY(${rotY}deg) translateY(-5px)`;
+    }
+
+    function clearGlow(element) {
+      element.style.removeProperty('--mx');
+      element.style.removeProperty('--my');
+      element.style.transform = '';
+    }
+
+    function tiltHero(event) {
+      const hero = document.getElementById('detailHero');
+      const heroImage = document.getElementById('dImage');
+      if (!hero || !heroImage) return;
+      const rect = hero.getBoundingClientRect();
+      const px = (event.clientX - rect.left) / rect.width;
+      const py = (event.clientY - rect.top) / rect.height;
+      const rotY = (px - 0.5) * 8;
+      const rotX = (0.5 - py) * 6;
+      hero.style.transform = `perspective(1200px) rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+      heroImage.style.transform = `scale(1.02) translate3d(${(px - 0.5) * 10}px, ${(py - 0.5) * 10}px, 20px)`;
+    }
+
+    function resetHeroTilt() {
+      const hero = document.getElementById('detailHero');
+      const heroImage = document.getElementById('dImage');
+      if (!hero || !heroImage) return;
+      hero.style.transform = '';
+      heroImage.style.transform = '';
+    }
+
+    function openDetail(id) {
+      S.active = S.roadmaps.find(roadmap => roadmap.id === id);
+      S.open.clear();
+      S.search = '';
+      S.level = 'ALL';
+      document.getElementById('srch').value = '';
+
+      const roadmap = S.active;
+      document.getElementById('dIcon').innerHTML = icon(roadmap.id);
+      document.getElementById('dTitle').textContent = roadmap.label;
+      document.getElementById('dSub').textContent = `${roadmap.category} · ${roadmap.subtitle} · ${roadmap.phases.length} phases · ${roadmap.totalTopics} topics · ${roadmap.duration}`;
+      document.getElementById('dImage').src = roadmap.image;
+      document.getElementById('dImage').alt = `${roadmap.label} roadmap image`;
+      document.getElementById('dOverview').textContent = roadmap.overview || roadmap.description;
+
+      renderStats();
+      renderInfoGrid();
+      renderRolesPanel();
+      renderExtraGrid();
+      renderLvlPills();
+      renderPhases();
+
+      document.getElementById('homeView').style.display = 'none';
+      document.getElementById('detailView').classList.add('show');
+      window.scrollTo(0, 0);
+    }
+
+    function goHome() {
+      document.getElementById('detailView').classList.remove('show');
+      document.getElementById('homeView').style.display = '';
+      S.active = null;
+      window.scrollTo(0, 0);
+    }
+
+    function renderInfoGrid() {
+      const roadmap = S.active;
+      if (!roadmap) return;
+
+      const pills = items => items && items.length
+        ? `<div class="mini-list">${items.map(item => `<span class="mini-item">${item}</span>`).join('')}</div>`
+        : '<div class="info-copy">No additional details yet.</div>';
+
+      document.getElementById('infoGrid').innerHTML = `
+        <div class="info-card">
+          <div class="info-label">Prerequisites</div>
+          ${pills(roadmap.prerequisites)}
+        </div>
+        <div class="info-card">
+          <div class="info-label">Core Stack</div>
+          ${pills(roadmap.toolbox)}
+        </div>
+        <div class="info-card">
+          <div class="info-label">What You Learn</div>
+          ${pills(roadmap.focusAreas)}
+        </div>
+        <div class="info-card">
+          <div class="info-label">Best Fit</div>
+          <div class="info-copy">Built for learners targeting practical work in ${roadmap.category.toLowerCase()}, with skills that map directly to production data and analytics roles.</div>
+        </div>
+      `;
+    }
+
+    function renderRolesPanel() {
+      const roadmap = S.active;
+      if (!roadmap) return;
+
+      const roles = roadmap.jobRoles || [];
+      document.getElementById('rolesPanel').innerHTML = roles.length
+        ? roles.map((role, index) => `
+            <div class="role-panel" style="animation-delay:${0.05 + index * 0.05}s">
+              <div class="role-title">${role.title}</div>
+              <div class="role-copy">${role.summary}</div>
+              <div class="role-tag">Role ${String(index + 1).padStart(2, '0')}</div>
+            </div>
+          `).join('')
+        : '<div class="info-card"><div class="info-label">Job Roles</div><div class="info-copy">No job-role information is available for this roadmap yet.</div></div>';
+    }
+
+    function renderStats() {
+      const roadmap = S.active;
+      if (!roadmap) return;
+      const levels = roadmap.levels || [];
+      const expertCount = roadmap.phases.filter(phase => phase.level === 'EXPERT').length;
+      document.getElementById('statsStrip').innerHTML = `
+        <div class="stat-card">
+          <div class="stat-label">Total Topics</div>
+          <div class="stat-value">${roadmap.totalTopics}</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Phases</div>
+          <div class="stat-value">${roadmap.phases.length}</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Levels</div>
+          <div class="stat-value">${levels.length}</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Expert Modules</div>
+          <div class="stat-value">${expertCount}</div>
+        </div>
+      `;
+    }
+
+    function renderExtraGrid() {
+      const roadmap = S.active;
+      if (!roadmap) return;
+
+      const pills = items => items && items.length
+        ? `<div class="mini-list">${items.map(item => `<span class="mini-item">${item}</span>`).join('')}</div>`
+        : '<div class="info-copy">No additional details yet.</div>';
+
+      document.getElementById('extraGrid').innerHTML = `
+        <div class="info-card">
+          <div class="info-label">Roadmap Preview</div>
+          ${pills(roadmap.phasePreview)}
+        </div>
+        <div class="info-card">
+          <div class="info-label">Spotlight Topics</div>
+          ${pills(roadmap.spotlightTopics)}
+        </div>
+      `;
+    }
+
+    function renderLvlPills() {
+      const levels = ['ALL', ...new Set(S.active.phases.map(phase => phase.level))];
+      document.getElementById('lvlPills').innerHTML = levels.map(level =>
+        `<button class="lvl-pill-btn${level === S.level ? ' active' : ''}" onclick="setLvl('${level}')">${level}</button>`
+      ).join('');
+    }
+
+    function setLvl(level) {
+      S.level = level;
+      renderLvlPills();
+      renderPhases();
+    }
+
+    function onSearch(value) {
+      S.search = value;
+      renderPhases();
+    }
+
+    function updateProg() {
+      const roadmap = S.active;
+      if (!roadmap) return;
+      const total = roadmap.phases.length;
+      const done = roadmap.phases.filter(phase => S.open.has(`${roadmap.id}-${phase.id}`)).length;
+      document.getElementById('progFill').style.width = (total ? (done / total) * 100 : 0) + '%';
+      document.getElementById('progNum').textContent = `${done} / ${total} explored`;
+    }
+
+    function renderPhases() {
+      const roadmap = S.active;
+      if (!roadmap) return;
+
+      const query = S.search.toLowerCase();
+      const phases = roadmap.phases.filter(phase => {
+        if (S.level !== 'ALL' && phase.level !== S.level) return false;
+        if (!query) return true;
+        return phase.title.toLowerCase().includes(query) || phase.topics.some(topic => topic.toLowerCase().includes(query));
+      });
+
+      const container = document.getElementById('phasesEl');
+      if (!phases.length) {
+        container.innerHTML = `<div class="no-results">No phases match "${S.search}"</div>`;
+        return;
+      }
+
+      container.innerHTML = phases.map(phase => {
+        const key = `${roadmap.id}-${phase.id}`;
+        const isOpen = S.open.has(key) || !!query;
+        const topics = query ? phase.topics.filter(topic => topic.toLowerCase().includes(query)) : phase.topics;
+        const chips = topics.map(topic => `
+          <div class="chip${query && topic.toLowerCase().includes(query) ? ' match' : ''}">
+            <span class="chip-dot"></span>${topic}
+          </div>
+        `).join('');
+
+        return `
+          <div class="phase${isOpen ? ' open' : ''}" id="ph-${roadmap.id}-${phase.id}">
+            <div class="ph-row" onclick="togglePh('${roadmap.id}',${phase.id})">
+              <div class="ph-left">
+                <span class="ph-num">${String(phase.id).padStart(2, '0')}</span>
+                <div class="ph-info">
+                  <div class="ph-title">${phase.title}</div>
+                  <div class="ph-meta">
+                    <span class="ph-cnt">${phase.topics.length} topics</span>
+                    <span class="badge ${phase.level}">${phase.level}</span>
+                  </div>
+                </div>
+              </div>
+              <div class="ph-toggle">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"></path></svg>
+              </div>
+            </div>
+            <div class="topics-wrap"><div class="topics-grid">${chips}</div></div>
+          </div>
+        `;
+      }).join('');
+
+      updateProg();
+    }
+
+    function togglePh(roadmapId, phaseId) {
+      const key = `${roadmapId}-${phaseId}`;
+      const element = document.getElementById(`ph-${roadmapId}-${phaseId}`);
+      if (!element) return;
+
+      if (S.open.has(key)) {
+        S.open.delete(key);
+        element.classList.remove('open');
+      } else {
+        S.open.add(key);
+        element.classList.add('open');
+      }
+
+      updateProg();
+    }
+
+    function connectWS() {
+      const protocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+      const ws = new WebSocket(`${protocol}//${location.host}`);
+
+      ws.onmessage = event => {
+        const msg = JSON.parse(event.data);
+        if (msg.type === 'UPDATE') {
+          S.roadmaps = msg.roadmaps;
+          if (S.active) {
+            const updated = msg.roadmaps.find(roadmap => roadmap.id === S.active.id);
+            if (updated) {
+              S.active = updated;
+              renderStats();
+              renderInfoGrid();
+              renderRolesPanel();
+              renderExtraGrid();
+              renderLvlPills();
+              renderPhases();
+            }
+          }
+          renderHome();
+        }
+      };
+
+      ws.onclose = () => setTimeout(connectWS, 2000);
+    }
+
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && S.active) {
+        goHome();
+      }
+    });
+
+    boot();
+    connectWS();
+  </script>
+</body>
+</html>
